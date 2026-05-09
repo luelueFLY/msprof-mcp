@@ -6,10 +6,24 @@ import json
 import logging
 import os
 import subprocess
+import time
 from typing import Literal
 
 logger = logging.getLogger(__name__)
 TIMEOUT_SECONDS = 3000
+
+
+def _log_subprocess_streams(stdout: str, stderr: str) -> None:
+    """Write full subprocess streams to the debug log."""
+    if stdout:
+        logger.info("Subprocess stdout begin\n%s\nSubprocess stdout end", stdout)
+    else:
+        logger.info("Subprocess stdout is empty")
+
+    if stderr:
+        logger.info("Subprocess stderr begin\n%s\nSubprocess stderr end", stderr)
+    else:
+        logger.info("Subprocess stderr is empty")
 
 
 class MsProfAnalyzer:
@@ -93,16 +107,37 @@ class MsProfAnalyzer:
         
         # Construct command
         cmd = ["msprof-analyze", "advisor", mode, "-d", profiler_data_dir, "--stdout"]
+        tool_start = time.monotonic()
+        env_summary = {
+            "cwd": os.getcwd(),
+            "home": os.environ.get("HOME", ""),
+            "path": os.environ.get("PATH", ""),
+            "ld_library_path": os.environ.get("LD_LIBRARY_PATH", ""),
+            "ascend_home_path": os.environ.get("ASCEND_HOME_PATH", ""),
+            "ascend_toolkit_home": os.environ.get("ASCEND_TOOLKIT_HOME", ""),
+            "pythonioencoding": os.environ.get("PYTHONIOENCODING", ""),
+            "lang": os.environ.get("LANG", ""),
+        }
+        logger.info(
+            "msprof_analyze_advisor start directory=%s mode=%s cwd=%s",
+            profiler_data_dir,
+            mode,
+            env_summary["cwd"],
+        )
         
         try:
-            # Execute command
+            before_subprocess = time.monotonic()
+            logger.info("Executing command: %s", " ".join(cmd))
             result = subprocess.run(
                 cmd,
                 capture_output=True,
                 text=True,
                 check=True,
-                timeout=TIMEOUT_SECONDS
+                timeout=TIMEOUT_SECONDS,
+                stdin=subprocess.DEVNULL,
             )
+            after_subprocess = time.monotonic()
+            _log_subprocess_streams(result.stdout, result.stderr)
             
             # Build response with raw output (no processing)
             response = {
@@ -111,18 +146,41 @@ class MsProfAnalyzer:
                     "directory": profiler_data_dir,
                     "mode": mode,
                     "status": "success",
-                    "return_code": result.returncode
+                    "return_code": result.returncode,
+                    "elapsed_seconds": round(time.monotonic() - tool_start, 3),
+                    "subprocess_elapsed_seconds": round(
+                        after_subprocess - before_subprocess, 3
+                    ),
                 },
+                "environment_summary": env_summary,
                 "stdout": result.stdout,
                 "stderr": result.stderr
             }
+            after_json = time.monotonic()
+            logger.info(
+                "msprof_analyze_advisor success parent_pid=%s return_code=%s subprocess_elapsed=%.3fs total_elapsed=%.3fs json_elapsed=%.3fs stdout_len=%s stderr_len=%s",
+                os.getpid(),
+                result.returncode,
+                after_subprocess - before_subprocess,
+                after_json - tool_start,
+                after_json - after_subprocess,
+                len(result.stdout),
+                len(result.stderr),
+            )
             
             return json.dumps(response, indent=2, ensure_ascii=False)
             
-        except subprocess.TimeoutExpired:
+        except subprocess.TimeoutExpired as e:
             logger.error(
-                f"Command timeout after {TIMEOUT_SECONDS} seconds: {' '.join(cmd)}"
+                "Command timeout after %s seconds parent_pid=%s elapsed=%.3fs command=%s stdout_len=%s stderr_len=%s",
+                TIMEOUT_SECONDS,
+                os.getpid(),
+                time.monotonic() - tool_start,
+                " ".join(cmd),
+                len(e.stdout or ""),
+                len(e.stderr or ""),
             )
+            _log_subprocess_streams(e.stdout or "", e.stderr or "")
             return json.dumps({
                 "error": "EXECUTION_TIMEOUT",
                 "message": (
@@ -132,12 +190,21 @@ class MsProfAnalyzer:
                     "command": " ".join(cmd),
                     "directory": profiler_data_dir,
                     "mode": mode,
-                    "status": "timeout"
-                }
+                    "status": "timeout",
+                    "elapsed_seconds": round(time.monotonic() - tool_start, 3),
+                },
+                "environment_summary": env_summary,
             }, indent=2)
             
         except subprocess.CalledProcessError as e:
-            logger.error(f"Command failed with return code {e.returncode}: {e.stderr}")
+            logger.error(
+                "Command failed parent_pid=%s return_code=%s elapsed=%.3fs stderr=%s",
+                os.getpid(),
+                e.returncode,
+                time.monotonic() - tool_start,
+                e.stderr,
+            )
+            _log_subprocess_streams(e.stdout or "", e.stderr or "")
             return json.dumps({
                 "error": "EXECUTION_FAILED",
                 "message": f"msprof-analyze command failed with return code {e.returncode}",
@@ -146,8 +213,10 @@ class MsProfAnalyzer:
                     "directory": profiler_data_dir,
                     "mode": mode,
                     "status": "failed",
-                    "return_code": e.returncode
+                    "return_code": e.returncode,
+                    "elapsed_seconds": round(time.monotonic() - tool_start, 3),
                 },
+                "environment_summary": env_summary,
                 "stdout": e.stdout if e.stdout else "",
                 "stderr": e.stderr if e.stderr else ""
             }, indent=2)
@@ -161,8 +230,10 @@ class MsProfAnalyzer:
                     "command": " ".join(cmd),
                     "directory": profiler_data_dir,
                     "mode": mode,
-                    "status": "failed"
+                    "status": "failed",
+                    "elapsed_seconds": round(time.monotonic() - tool_start, 3),
                 },
+                "environment_summary": env_summary,
                 "troubleshooting": [
                     "Check if MSProf is installed: which msprof-analyze",
                     "Verify PATH environment variable includes MSProf bin directory",
@@ -179,8 +250,10 @@ class MsProfAnalyzer:
                     "command": " ".join(cmd),
                     "directory": profiler_data_dir,
                     "mode": mode,
-                    "status": "failed"
-                }
+                    "status": "failed",
+                    "elapsed_seconds": round(time.monotonic() - tool_start, 3),
+                },
+                "environment_summary": env_summary,
             }, indent=2)
 
 
