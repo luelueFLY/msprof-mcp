@@ -1,0 +1,163 @@
+2026-05-07 21:19:29,616 - root - INFO - server.py:61 - msprof-mcp logging initialized: /home/fanglanyue/workspace/agent/msprof-mcp/msprof-mcp.log
+2026-05-07 21:19:29,616 - __main__ - INFO - server.py:105 - Starting msprof-mcp stdio server, log_path=/home/fanglanyue/workspace/agent/msprof-mcp/msprof-mcp.log
+2026-05-07 21:19:29,644 - mcp.server.lowlevel.server - INFO - server.py:720 - Processing request of type ListToolsRequest
+2026-05-07 21:20:14,065 - root - INFO - server.py:61 - msprof-mcp logging initialized: /home/fanglanyue/workspace/agent/msprof-mcp/msprof-mcp.log
+2026-05-07 21:20:14,065 - __main__ - INFO - server.py:105 - Starting msprof-mcp stdio server, log_path=/home/fanglanyue/workspace/agent/msprof-mcp/msprof-mcp.log
+2026-05-07 21:20:14,092 - mcp.server.lowlevel.server - INFO - server.py:720 - Processing request of type CallToolRequest
+2026-05-07 21:20:14,093 - msprof_mcp.tools.msprof_analyze_cmd - INFO - msprof_analyze_cmd.py:121 - msprof_analyze_advisor start directory=/home/agent/profile_data mode=all cwd=/home/fanglanyue/workspace/agent/msprof-mcp
+2026-05-07 21:20:14,093 - msprof_mcp.tools.msprof_analyze_cmd - INFO - msprof_analyze_cmd.py:130 - Executing command: msprof-analyze advisor all -d /home/agent/profile_data --stdout
+2026-05-07 21:20:57,895 - msprof_mcp.tools.msprof_analyze_cmd - INFO - msprof_analyze_cmd.py:21 - Subprocess stdout is empty
+2026-05-07 21:20:57,895 - msprof_mcp.tools.msprof_analyze_cmd - INFO - msprof_analyze_cmd.py:24 - Subprocess stderr begin
+[2026-05-07 21:20:15][INFO] Cluster has been analyzed because of the existence of cluster analysis output directory.
+[2026-05-07 21:20:15][INFO] Skip Cluster analyze backend.
+[2026-05-07 21:20:15][INFO] Cluster has been analyzed because of the existence of cluster analysis output directory.
+[2026-05-07 21:20:15][INFO] Skip Cluster analyze backend.
+[2026-05-07 21:20:16][INFO] Start cluster schedule analysis
+[2026-05-07 21:20:16][INFO] For cluster schedule analysis, maximum free for rank 1 and step 4
+[2026-05-07 21:20:16][INFO] Enable schedule comparison of fast and slow rank/step
+[2026-05-07 21:20:16][INFO] Start cluster computation analysis
+[2026-05-07 21:20:16][INFO] Without pipeline parallel stage, steps and ranks to be analyzed are {"maximum": {"rank_id": 0, "step": 4}, "minimum": {"rank_id": 1, "step": 4}}
+[2026-05-07 21:20:16][INFO] Maximum computation time for rank 0 and step 4, minimum computation time for rank 1 and step 4
+[2026-05-07 21:20:16][INFO] Enable computation comparison of fast and slow rank/step
+[2026-05-07 21:20:16][INFO] Start cluster communication analysis
+[2026-05-07 21:20:16][INFO] Minimum SDMA bandwidth for rank 6 and step 4
+[2026-05-07 21:20:16][INFO] Minimum RDMA bandwidth for rank 0 
+[2026-05-07 21:20:16][INFO] Minimum SDMA bandwidth for rank 6 and step 4
+[2026-05-07 21:20:16][INFO] Minimum RDMA bandwidth for rank 0 
+[2026-05-07 21:20:16][INFO] Minimum SDMA bandwidth for rank 6 and step 4
+[2026-05-07 21:20:16][INFO] Minimum RDMA bandwidth for rank 0 
+[2026-05-07 21:20:16][INFO] Start cluster memory analysis
+[2026-05-07 21:20:16][INFO] For cluster memory analysis, maximum free for rank 1 and step 4
+[2026-05-07 21:20:16][INFO] Start analysis EnvironmentVariableAnalyzer with environment_variable_dataset
+
+Building dataset for timeline analysis: 0it [00:00, ?it/s]
+Building dataset for timeline analysis: 6407it [00:00, 64009.47it/s]
+Building dataset for timeline analysis: 12808it [00:00, 61036.42it/s]
+Building dataset for timeline analysis: 18921it [00:00, 56615.89it/s]
+Building dataset for timeline analysis: 24614it [00:00, 52628.28it/s]
+Building dataset for timeline analysis: 30857it [00:00, 55834.55it/s]
+Building dataset for timeline analysis: 36837it [00:00, 57101.99it/s]
+Building dataset for timeline analysis: 49581it [00:00, 79163.36it/s]
+Building dataset for timeline analysis: 62380it [00:00, 94270.02it/s]
+Building dataset for timeline analysis: 75252it [00:00, 104828.94it/s]
+Building dataset for timeline analysis: 87994it [00:01, 111683.85it/s]
+Building dataset for timeline analysis: 100291it [00:01, 115012.24it/s]
+Building dataset for timeline analysis: 111925it [00:01, 115410.85it/s]
+Building dataset for timeline analysis: 123656it [00:01, 115981.62it/s]
+Building dataset for timeline analysis: 135285it [00:01, 116017.02it/s]
+Building dataset for timeline analysis: 147150it [00:01, 116672.68it/s]
+Building dataset for timeline analysis: 158832it [00:01, 116494.43it/s]
+Building dataset for timeline analysis: 170698it [00:01, 117140.99it/s]
+Building dataset for timeline analysis: 182420it [00:01, 116330.90it/s]
+Building dataset for timeline analysis: 194060it [00:01, 116026.20it/s]
+Building dataset for timeline analysis: 205875it [00:02, 116485.15it/s]
+Building dataset for timeline analysis: 217563it [00:02, 116476.72it/s]
+Building dataset for timeline analysis: 229213it [00:02, 116406.69it/s]
+Building dataset for timeline analysis: 240856it [00:02, 115768.76it/s]
+Building dataset for timeline analysis: 252435it [00:02, 114686.47it/s]
+Building dataset for timeline analysis: 264030it [00:02, 115060.57it/s]
+Building dataset for timeline analysis: 275704it [00:02, 115311.82it/s]
+Building dataset for timeline analysis: 287537it [00:02, 116209.70it/s]
+Building dataset for timeline analysis: 299160it [00:02, 115483.33it/s]
+Building dataset for timeline analysis: 310922it [00:02, 116118.69it/s]
+Building dataset for timeline analysis: 322743it [00:03, 116604.48it/s]
+Building dataset for timeline analysis: 334721it [00:03, 117490.15it/s]
+Building dataset for timeline analysis: 346472it [00:03, 115502.11it/s]
+Building dataset for timeline analysis: 358031it [00:03, 115250.05it/s]
+Building dataset for timeline analysis: 369626it [00:03, 115456.60it/s]
+Building dataset for timeline analysis: 381176it [00:03, 115201.85it/s]
+Building dataset for timeline analysis: 392940it [00:03, 115925.81it/s]
+Building dataset for timeline analysis: 404842it [00:03, 116530.93it/s]
+Building dataset for timeline analysis: 416497it [00:03, 111605.68it/s]
+Building dataset for timeline analysis: 427701it [00:04, 91664.52it/s] 
+Building dataset for timeline analysis: 437459it [00:04, 74876.36it/s]
+Building dataset for timeline analysis: 445781it [00:04, 75219.08it/s]
+Building dataset for timeline analysis: 453895it [00:04, 62969.93it/s]
+Building dataset for timeline analysis: 460853it [00:04, 64402.71it/s]
+Building dataset for timeline analysis: 468085it [00:04, 66292.80it/s]
+Building dataset for timeline analysis: 475559it [00:04, 68336.29it/s]
+Building dataset for timeline analysis: 482715it [00:04, 68819.51it/s]
+Building dataset for timeline analysis: 491342it [00:05, 73608.07it/s]
+Building dataset for timeline analysis: 500097it [00:05, 77495.17it/s]
+Building dataset for timeline analysis: 509897it [00:05, 83375.02it/s]
+Building dataset for timeline analysis: 519274it [00:05, 86394.87it/s]
+Building dataset for timeline analysis: 528448it [00:05, 87826.52it/s]
+Building dataset for timeline analysis: 538083it [00:05, 90335.33it/s]
+Building dataset for timeline analysis: 547673it [00:05, 91781.14it/s]
+Building dataset for timeline analysis: 557373it [00:05, 93330.64it/s]
+Building dataset for timeline analysis: 568501it [00:05, 98532.86it/s]
+                                                                      
+[2026-05-07 21:20:22][INFO] Start analysis MemoryAnalyzer with timeline_event_dataset
+[2026-05-07 21:20:26][INFO] Start analysis ByteAlignmentAnalyzer with ProfilingDataset
+[2026-05-07 21:20:26][INFO] Start analysis BandwidthContentionAnalyzer with communication_dataset
+[2026-05-07 21:20:26][INFO] Start analysis RDMARetransmissionAnalyzer with ClusterCommunicationDataset
+[2026-05-07 21:20:26][INFO] Start analysis PacketAnalyzer with communication_dataset
+[2026-05-07 21:20:26][WARNING] Analyser: ComparisonAnalyzer don't rely on any dataset!
+
+Building dataset for timeline analysis: 0it [00:00, ?it/s]
+Building dataset for timeline analysis: 7335it [00:00, 73244.94it/s]
+Building dataset for timeline analysis: 15716it [00:00, 79395.19it/s]
+Building dataset for timeline analysis: 23901it [00:00, 80456.32it/s]
+Building dataset for timeline analysis: 32002it [00:00, 80666.63it/s]
+Building dataset for timeline analysis: 44326it [00:00, 95907.11it/s]
+Building dataset for timeline analysis: 64527it [00:00, 131940.33it/s]
+Building dataset for timeline analysis: 84045it [00:00, 152363.98it/s]
+Building dataset for timeline analysis: 102952it [00:00, 163648.92it/s]
+Building dataset for timeline analysis: 120797it [00:00, 168262.48it/s]
+Building dataset for timeline analysis: 138636it [00:01, 171381.27it/s]
+Building dataset for timeline analysis: 156190it [00:01, 172650.44it/s]
+Building dataset for timeline analysis: 173746it [00:01, 173316.78it/s]
+Building dataset for timeline analysis: 191077it [00:01, 172874.32it/s]
+Building dataset for timeline analysis: 208458it [00:01, 173154.20it/s]
+Building dataset for timeline analysis: 226043it [00:01, 173678.35it/s]
+Building dataset for timeline analysis: 243573it [00:01, 174120.66it/s]
+Building dataset for timeline analysis: 261285it [00:01, 175019.34it/s]
+Building dataset for timeline analysis: 278788it [00:01, 173981.13it/s]
+Building dataset for timeline analysis: 296188it [00:01, 173686.88it/s]
+Building dataset for timeline analysis: 313833it [00:02, 174510.19it/s]
+Building dataset for timeline analysis: 331286it [00:02, 174026.37it/s]
+Building dataset for timeline analysis: 348690it [00:02, 173855.60it/s]
+Building dataset for timeline analysis: 366200it [00:02, 174226.07it/s]
+Building dataset for timeline analysis: 383624it [00:02, 174211.14it/s]
+Building dataset for timeline analysis: 401345it [00:02, 175107.00it/s]
+Building dataset for timeline analysis: 418857it [00:02, 170524.59it/s]
+Building dataset for timeline analysis: 435936it [00:02, 156376.15it/s]
+Building dataset for timeline analysis: 451805it [00:02, 146737.47it/s]
+Building dataset for timeline analysis: 466716it [00:02, 142481.60it/s]
+Building dataset for timeline analysis: 481123it [00:03, 140293.44it/s]
+Building dataset for timeline analysis: 495253it [00:03, 138359.49it/s]
+Building dataset for timeline analysis: 509151it [00:03, 137497.35it/s]
+Building dataset for timeline analysis: 522940it [00:03, 135144.00it/s]
+Building dataset for timeline analysis: 536479it [00:03, 131656.26it/s]
+Building dataset for timeline analysis: 549667it [00:03, 130937.22it/s]
+Building dataset for timeline analysis: 562773it [00:03, 129904.30it/s]
+Building dataset for timeline analysis: 575770it [00:03, 127539.08it/s]
+Building dataset for timeline analysis: 588770it [00:03, 128047.41it/s]
+                                                                       
+[2026-05-07 21:20:34][INFO] Start analysis AICoreFreqAnalyzer with timeline_event_dataset
+[2026-05-07 21:20:34][INFO] Start analysis FusionOPAnalyzer with GraphDataset
+[2026-05-07 21:20:34][INFO] Start analysis BlockDimAnalyzer with ProfilingDataset
+[2026-05-07 21:20:34][INFO] Start analysis OperatorBoundAnalyzer with ProfilingDataset
+[2026-05-07 21:20:35][INFO] Start analysis AicpuAnalyzer with ProfilingDataset
+[2026-05-07 21:20:35][INFO] Start analysis DynamicShapeAnalyzer with ProfilingDataset
+[2026-05-07 21:20:35][WARNING] Analyser: ComparisonAnalyzer don't rely on any dataset!
+[2026-05-07 21:20:52][INFO] Start analysis GcAnalyzer with timeline_event_dataset
+[2026-05-07 21:20:52][INFO] Start analysis ConjecturedGcAnalyzer with timeline_event_dataset
+[2026-05-07 21:20:52][INFO] Start analysis DataloaderAnalyzer with timeline_event_dataset
+
+Scanning timeline for affinity apis:   0%|                                   | 0/34 [00:00<?, ?it/s]
+Scanning timeline for affinity apis:  50%|████████████▌            | 17/34 [00:00<00:00, 156.82it/s]
+Scanning timeline for affinity apis: 100%|█████████████████████████| 34/34 [00:00<00:00, 162.56it/s]
+                                                                                                    
+
+Scanning timeline for affinity apis:   0%|                                    | 0/9 [00:00<?, ?it/s]
+                                                                                                    
+[2026-05-07 21:20:53][INFO] Finish timeline analysis
+[2026-05-07 21:20:53][INFO] Start analysis SynchronizeStreamAnalyzer with timeline_event_dataset
+[2026-05-07 21:20:53][INFO] Start analysis OpDispatchAnalyzer with timeline_event_dataset
+[2026-05-07 21:20:53][INFO] Start analysis SyncBNAnalyzer with timeline_event_dataset
+[2026-05-07 21:20:53][INFO] {"status": "success", "results": {"问题综述": {"headers": ["category", "description", "suggestion", "problem count", "total_time(us)", "time ratio", "income(us)", "income ratio"], "data": [["环境变量分析", "描述并给出最优的环境变量配置建议", "1. 请设置最优的环境变量", "", "", "", "", ""], ["慢卡分析", "集群中的计算有问题， \n因为计算时间的最大差距已经达到 \n395.299ms。 \n集群中的通信有问题， \n因为通信时间的最大差距已经达到 \n1496.113ms。 \n集群中的空闲有问题， \n因为空闲时间的最大差距已经达到 \n1855.382ms。 \n", "", "", "", "", "", ""], ["慢链路分析", "RDMA bandwidth(GB/s)： \n    平均值是 0.0， \n    但最大值是 0GB/s ，\n    最小值是 0GB/s。\n    差距为 0GB/s。 \nSDMA bandwidth(GB/s)： \n    平均值是 17.02， \n    但最大值是 17.684GB/s ，\n    最小值是 16.735GB/s。\n    差距为 0.949GB/s。 \n", "", "", "", "", "", ""], ["包分析", "过小的通信数据包可能会导致host传递瓶颈。\n在SDMA通信中，通信数据量的99.88%小于16.0MB，总时间为113.1531ms。\n", "1. 数据并行建议, 如果异常通信集中在数据并行域，1.增加批量大小；2.增加梯度累积。\n2. 检查内存优化策略, 如果内存优化策略为Zero3，建议在内存条件允许的情况下将其设置为Zero2/Zero1。\n3. 适配亲和优化器或融合算子, 使用亲和优化器或融合算子可以减少通信算子的数量。", "", "", "", "", ""], ["Kernel compare of Rank0 Step4 and Rank1 Step4", "Kernel compare of Rank0 Step4 and Rank1 Step4", "", "", "", "", "", ""], ["Cube算子性能分析", "提供一些AICORE算子的参考瓶颈", "1. 请根据亲和性、bound类型或优化空间尝试分析筛选出来的算子", "", "", "", "", ""], ["0号卡动态shape算子", "找到所有是动态shape的算子", "1. 在python脚本入口加入以下代码关闭在线编译：\n'torch_npu.npu.set_compile_mode(jit_compile=False) \n torch_npu.npu.config.allow_internal_format = False' \n", 1, "", "", "", ""], ["Api compare of Rank1 Step4 and Rank7 Step4", "Api compare of Rank1 Step4 and Rank7 Step4", "", "", "", "", "", ""], ["可融合算子分析", "共检测到28个有融合价值的算子序列，总计端到端耗时2901.517ms， 其中npu时间共336.602ms，host瓶颈耗时占比0.884，mte耗时占比0.06.", "1. 发现大量存在host下发瓶颈的算子序列，可能原因是代码中使用了NPU非亲和操作。请先采集开启调用栈数据根据算子索引确定代码位置评估算法实现的亲和性，如无问题可进行后续可融合性评估\n2. 基于可融合算子序列数据，联系开发人员评估算法层面上算子序列是否可融合.", "", "", "", "", ""]]}, "慢卡分析": {"headers": ["step", "rank_id", "compute(us)", "communication(us)", "free(us)"], "data": [[4, 0, 503921.811, 1550713.6960000175, 5748.619999999995], [4, 1, 108622.83599999973, 59998.08000000007, 1860959.4349999998], [4, 2, 503553.81200000143, 1556111.396000019, 5721.157999999995], [4, 3, 503555.57399999956, 1555757.0120000169, 5854.655999999995], [4, 4, 498339.4610000004, 1507171.572000014, 22192.840000000026], [4, 5, 503559.5450000017, 1553551.8810000173, 5683.369000000001], [4, 6, 503908.4840000003, 1554103.4540000153, 5594.452000000005], [4, 7, 503334.2239999995, 1542617.5630000182, 5577.043000000005]]}, "慢链路分析": {"headers": ["step", "rank_id", "RDMA bandwidth(GB/s)", "RDMA size(mb)", "RDMA time(ms)", "SDMA bandwidth(GB/s)", "SDMA size(mb)", "SDMA time(ms)"], "data": [[4, 0, 0, 0, 0, 17.0336, 3854.8070400000406, 226.30615400000005], [4, 1, 0, 0, 0, 17.6841, 3854.8070400000406, 217.9820019999999], [4, 2, 0, 0, 0, 17.0587, 3854.8070400000406, 225.97253199999977], [4, 3, 0, 0, 0, 17.3016, 3854.8070400000406, 222.80037199999987], [4, 4, 0, 0, 0, 16.8317, 3854.8070400000406, 229.02104400000013], [4, 5, 0, 0, 0, 16.7499, 3854.8070400000406, 230.13911600000017], [4, 6, 0, 0, 0, 16.7353, 3854.8070400000406, 230.33974000000012], [4, 7, 0, 0, 0, 16.7643, 3854.8070400000406, 229.94128599999982]]}}}
+
+Subprocess stderr end
+2026-05-07 21:20:57,895 - msprof_mcp.tools.msprof_analyze_cmd - INFO - msprof_analyze_cmd.py:160 - msprof_analyze_advisor success parent_pid=513734 return_code=0 subprocess_elapsed=43.802s total_elapsed=43.802s json_elapsed=0.001s stdout_len=0 stderr_len=14064
+2026-05-07 21:20:57,899 - mcp.server.lowlevel.server - INFO - server.py:720 - Processing request of type ListToolsRequest

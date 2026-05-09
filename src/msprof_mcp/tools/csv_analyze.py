@@ -877,8 +877,7 @@ class GenericCsvAnalyzer:
                     "RESULT_TOO_LARGE",
                     (
                         "Result is too large to return as JSON preview. "
-                        "Please reduce the number of rows/columns (for example by "
-                        "adding a stricter LIMIT)."
+                        "Please reduce the number of rows/columns."
                     ),
                 )
 

@@ -18,6 +18,7 @@ CANONICAL_RESOURCE_NAMES = {
     "linux": "trace_processor_shell",
     "darwin": "trace_processor_shell",
 }
+SKIP_TRACE_PROCESSOR_ENV_VAR = "MSPROF_MCP_SKIP_TRACE_PROCESSOR"
 GLIBC_VERSION_PATTERN = re.compile(rb"GLIBC_(\d+)\.(\d+)(?:\.(\d+))?")
 LINUX_WHEEL_ARCH_TAGS = {
     "aarch64": "aarch64",
@@ -28,9 +29,11 @@ LINUX_WHEEL_ARCH_TAGS = {
 
 class CustomBuildHook(BuildHookInterface):
     def initialize(self, version: str, build_data: dict) -> None:
-        del version
-
         if self.target_name != "wheel":
+            return
+
+        if should_skip_trace_processor_bundle():
+            build_data["pure_python"] = True
             return
 
         package_resource_name = CANONICAL_RESOURCE_NAMES.get(sys.platform)
@@ -49,7 +52,11 @@ class CustomBuildHook(BuildHookInterface):
                 "before building the wheel."
             )
 
-        platform_tag = determine_platform_tag(selected_entry, resource_path)
+        platform_tag = determine_platform_tag(
+            selected_entry,
+            resource_path,
+            skip_glibc_validation=should_skip_glibc_validation(version),
+        )
 
         build_data["pure_python"] = False
         build_data["tag"] = f"py3-none-{platform_tag}"
@@ -70,15 +77,21 @@ def select_resource_path(entry: dict | None = None) -> Path:
     return RESOURCE_DIR / package_resource_name
 
 
-def determine_platform_tag(entry: dict | None, resource_path: Path) -> str:
+def determine_platform_tag(
+    entry: dict | None,
+    resource_path: Path,
+    *,
+    skip_glibc_validation: bool = False,
+) -> str:
     if sys.platform == "linux":
         glibc_min_version = glibc_min_version_from_entry(entry)
         if glibc_min_version is None:
             glibc_min_version = detect_glibc_min_version(resource_path)
         if glibc_min_version is not None:
-            validate_linux_glibc_compatibility(glibc_min_version)
+            if not skip_glibc_validation:
+                validate_linux_glibc_compatibility(glibc_min_version)
             arch_tag = linux_wheel_arch_tag()
-            if arch_tag is not None:
+            if arch_tag is not None and not skip_glibc_validation:
                 major, minor, _ = glibc_min_version
                 return f"manylinux_{major}_{minor}_{arch_tag}"
 
@@ -241,6 +254,15 @@ def validate_linux_glibc_compatibility(required_version: tuple[int, int, int]) -
             "or replace the bundled trace_processor_shell with a more compatible binary "
             "before building."
         )
+
+
+def should_skip_glibc_validation(build_version: str) -> bool:
+    return build_version == "editable"
+
+
+def should_skip_trace_processor_bundle() -> bool:
+    value = os.environ.get(SKIP_TRACE_PROCESSOR_ENV_VAR, "")
+    return value.lower() in {"1", "true", "yes", "on"}
 
 
 def linux_wheel_arch_tag() -> str | None:
